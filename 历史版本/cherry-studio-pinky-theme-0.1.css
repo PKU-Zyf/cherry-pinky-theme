@@ -1,0 +1,31 @@
+/* Cherry Studio Pinky Theme 0.1 */
+
+body[theme-mode="light"] {
+    --color-background: #FCE0DC88;
+    --color-background-soft: #FCE0DC88;
+    --color-background-mute: #FCE0DC88;
+    --navbar-background: url(https://gitlab.com/pku-zyf/cherry-studio-pinky-theme/-/raw/main/loopy_1440x932.jpg) no-repeat left bottom;
+    --navbar-background-mac: url(https://gitlab.com/pku-zyf/cherry-studio-pinky-theme/-/raw/main/loopy_2880x1864.jpg) no-repeat left bottom;
+    --chat-background: #FCE0DC88;
+    --chat-background-user: #FCE0DC88;
+    --chat-background-assistant: #FCE0DC88;
+    --color-white: #FDE3EB88;
+    --color-white-soft: #EACAD588;
+    --color-white-mute: #EACAD588;
+    --color-icon: #000000;
+}
+body[theme-mode="light"] #content-container {
+    background-color: #F7E7EC99 !important;
+}
+body[theme-mode="light"] .ant-collapse {
+    background-color: #F7E7EC99;
+}
+body[theme-mode="light"] .ant-collapse-content {
+    background-color: #F7E7EC99;
+}
+.ant-collapse {
+    border: none;
+}
+.ant-collapse .ant-collapse-content {
+    border-top: none;
+}

@@ -1,0 +1,183 @@
+/* =========================
+Cherry Pinky Theme 1.0 beta
+作者：zyfcode@outlook.com
+最后更新：2025-12-06
+========================= */
+
+/* 导入字体 */
+/* === 无衬线字体（英文、简体中文、繁体中文) === */
+@import url('https://fonts.googleapis.com/css?family=Noto+Sans|Noto+Sans:i|Noto+Sans:b|Noto+Sans:bi&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Noto+Sans+SC|Noto+Sans+SC:b&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Noto+Sans+TC|Noto+Sans+TC:b&display=swap');
+/* === 衬线字体（英文、简体中文、繁体中文) === */
+@import url('https://fonts.googleapis.com/css?family=EB+Garamond|EB+Garamond:b|EB+Garamond:i|EB+Garamond:bi&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Noto+Serif+SC|Noto+Serif+SC:b&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Noto+Serif+TC|Noto+Serif+TC:b&display=swap');
+/* === 等宽字体（英文） === */
+@import url('https://fonts.googleapis.com/css?family=Inconsolata|Inconsolata:b&display=swap');
+/* === 双引号、单引号、破折号、圆点等特殊符号，优先以中文字体显示 === */
+@import url('http://cherry-pinky-theme.test.upcdn.net/sans_special.css');
+@import url('http://cherry-pinky-theme.test.upcdn.net/serif_special.css');
+
+/* 全局变量 */
+:root {
+    /* === 背景 Loopy 图 ===*/
+    --bg-img-small: url(http://cherry-pinky-theme.test.upcdn.net/loopy_1440x932.jpg);
+    --bg-img-large: url(http://cherry-pinky-theme.test.upcdn.net/loopy_2880x1864.jpg);
+    /* === 主题颜色 === */
+    /* ===== 背景 Loopy 图的底色是 #fcdfdb =====*/
+    --theme-color-mask: #ffe4e488;
+    --theme-color-ultra-light: #fff5f5;
+    --theme-color-light: #ffe4e4;
+    --theme-color-medium-light: #f7ccd0;
+    --theme-color-cold: #b5c9d9;
+    --theme-color-black: #000000;
+    /* === 圆角半径 === */
+    --round-corner: 10px;
+}
+
+/* 浅色模式 */
+body[theme-mode="light"] {
+    /* === 主题颜色 === */
+    --color-background: var(--theme-color-mask);
+    --color-background-soft: var(--theme-color-light);
+    --color-background-mute: var(--theme-color-light);
+    --chat-background: var(--theme-color-mask);
+    --chat-background-user: var(--theme-color-mask);
+    --chat-background-assistant: var(--theme-color-mask);
+    /* === 右边工具栏悬浮圈颜色 === */
+    --color-white: var(--theme-color-medium-light);
+    --color-white-soft: var(--theme-color-medium-light);
+    --color-white-mute: var(--theme-color-medium-light);
+    /* === 小图标颜色 === */
+    --color-icon: var(--theme-color-black);
+    /* === 列表项背景色 === */
+    --color-list-item: var(--theme-color-medium-light) !important;
+    --color-list-item-hover: var(--theme-color-medium-light) !important;
+    /* === 背景图片 === */
+    /* --navbar-background: var(--bg-img-small) no-repeat left bottom;
+    --navbar-background-mac: var(--bg-img-small) no-repeat left bottom; */
+    --navbar-background: var(--bg-img-large) no-repeat left bottom;
+    --navbar-background-mac: var(--bg-img-large) no-repeat left bottom;
+}
+/* === 主要内容区域和 Ant Design 折叠面板 === */
+body[theme-mode="light"] #content-container {
+    background-color: var(--theme-color-mask) !important;
+}
+body[theme-mode="light"] .ant-collapse {
+    background-color: var(--theme-color-mask)
+}
+body[theme-mode="light"] .ant-collapse-content {
+    background-color: var(--theme-color-mask);
+}
+
+.ant-collapse {
+    border: none;
+}
+.ant-collapse .ant-collapse-content {
+    border-top: none;
+}
+
+/* 全局字体 */
+* {
+    font-family: "Serif Special", "EB Garamond", "Noto Serif SC", "Noto Serif TC", serif, sans-serif;
+}
+
+/* 段落样式 */
+p,
+p {
+    font-family: "Serif Special", "EB Garamond", "Noto Serif SC", "Noto Serif TC", serif, sans-serif;
+}
+
+/* 引用块样式 */
+.markdown blockquote {
+    border-left: 5px solid var(--theme-color-cold);
+    border-radius: var(--round-corner);
+    background-color: var(--theme-color-ultra-light)
+}
+blockquote p {
+    font-family: "Serif Special", "EB Garamond", "Noto Serif SC", "Noto Serif TC", serif, sans-serif;
+    font-style: italic;
+}
+
+/* Markdown 样式 */
+/* === 标题 === */
+.markdown {
+    h1, h1 *,
+    h2, h2 *,
+    h3, h3 *,
+    h4, h4 *,
+    h5, h5 *,
+    h6, h6 * {
+        margin: 1em 0 1em 0;
+        font-family: "Sans Special", "Noto Sans SC", "Noto Sans TC", sans-serif;
+        font-weight: bold;
+    }
+}
+/* === 代码块 === */
+.markdown pre {
+    border-left: 5px solid var(--theme-color-cold);
+    border-right: 5px solid var(--theme-color-ultra-light);
+    border-top: 1px solid var(--theme-color-ultra-light);
+    border-bottom: 1px solid var(--theme-color-ultra-light);
+    border-radius: var(--round-corner);
+}
+/* === 代码块头部 === */
+.markdown pre [class^="CodeHeader-"] {
+    padding: 10px 18px;
+    font-family: "Inconsolata", monospace !important;
+    font-weight: bold !important;
+}
+/* === 代码块内容 === */
+.markdown pre *:not(svg):not(img):not(path) {
+    font-family: "Inconsolata", monospace !important;
+    font-weight: normal !important;
+    background: var(--theme-color-ultra-light) !important;
+    
+}
+/* === 行内代码 === */
+.markdown code:not(pre code) {
+    font-family: "Inconsolata", monospace !important;
+    background: var(--theme-color-ultra-light) !important;
+}
+/* === 代码编辑器样式 === */
+/* ===== 代码编辑器整体样式 ===== */
+.cm-editor {
+    background: var(--color-background-soft) !important;
+}
+/* ===== 代码编辑器行号栏、小元素和代码框样式 ===== */
+body[theme-mode="light"] .cm-lineNumbers .cm-gutterElement,
+body[theme-mode="dark"] .cm-lineNumbers .cm-gutterElement,
+body[theme-mode="light"] .cm-gutters,
+body[theme-mode="dark"] .cm-gutters,
+body[theme-mode="light"] .cm-line,
+body[theme-mode="dark"] .cm-line,
+body[theme-mode="light"] .cm-content span,
+body[theme-mode="dark"] .cm-content span {
+    background: var(--color-background-soft) !important;
+    font-family: "Inconsolata", monospace !important;
+}
+
+/* 点击动画特效 */
+@keyframes iconPress {
+    0% {
+        transform: scale(1);
+    }
+    20% {
+        transform: scale(0.7);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+/* === 左侧工具栏图标 === */
+#app-sidebar [class^="Icon-"] {
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+}
+#app-sidebar [class^="Icon-"]:active {
+    animation: iconPress 0.9s cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+}
