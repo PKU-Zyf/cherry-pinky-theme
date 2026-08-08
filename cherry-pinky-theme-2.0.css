@@ -1,0 +1,401 @@
+/* =========================
+Cherry Pinky Theme 2.0
+作者：zyfcode@outlook.com
+最后更新：2026-08-08
+适配 Cherry Studio 2.0 (shadcn/ui)
+========================= */
+
+/* === 导入字体 === */
+/* 无衬线字体（英文、简体中文、繁体中文) */
+@import url('https://fonts.googleapis.com/css?family=Noto+Sans|Noto+Sans:i|Noto+Sans:b|Noto+Sans:bi&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Noto+Sans+SC|Noto+Sans+SC:b&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Noto+Sans+TC|Noto+Sans+TC:b&display=swap');
+/* 衬线字体（英文、简体中文、繁体中文) */
+@import url('https://fonts.googleapis.com/css?family=EB+Garamond|EB+Garamond:b|EB+Garamond:i|EB+Garamond:bi&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Noto+Serif+SC|Noto+Serif+SC:b&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Noto+Serif+TC|Noto+Serif+TC:b&display=swap');
+/* 等宽字体（英文） */
+@import url('https://fonts.googleapis.com/css?family=Inconsolata|Inconsolata:b&display=swap');
+/* 双引号、单引号、破折号、圆点等特殊符号，优先以中文字体显示 */
+@import url('http://cherry-pinky-theme.test.upcdn.net/sans_special.css');
+@import url('http://cherry-pinky-theme.test.upcdn.net/serif_special.css');
+
+/* === 全局变量 === */
+:root {
+    /* 背景 Loopy 图 */
+    --bg-img-small: url(http://cherry-pinky-theme.test.upcdn.net/loopy_1440x932.jpg);
+    --bg-img-large: url(http://cherry-pinky-theme.test.upcdn.net/loopy_2880x1864.jpg);
+    /* 主题颜色（背景 Loopy 图的底色是 #fcdfdb） */
+    --theme-color-mask: #ffe4e488;
+    --theme-color-ultra-light: #fff5f5;
+    --theme-color-light: #ffe4e4;
+    --theme-color-medium-light: #f7ccd0;
+    --theme-color-cold: #b5c9d9;
+    --theme-color-black: #000000;
+    /* 圆角半径 */
+    --round-corner: 10px;
+}
+
+/* === 浅色模式 ===
+   2.0 中 :root 即为浅色默认值，同时保留 body[theme-mode="light"] 兼容旧版 */
+:root,
+body[theme-mode="light"] {
+    /* --- Shadcn 2.0 新变量名 --- */
+    --background: var(--theme-color-mask);
+    --background-subtle: var(--theme-color-light);
+    --muted: var(--theme-color-light);
+
+    /* --- 卡片/弹窗/输入框底色 --- */
+    --card: var(--theme-color-ultra-light);
+    --card-foreground: var(--theme-color-black);
+    --popover: var(--theme-color-ultra-light);
+    --popover-foreground: var(--theme-color-black);
+    --input: var(--theme-color-ultra-light);
+
+    /* --- 旧版兼容变量（2.0 中可能仍被引用） --- */
+    --color-background: var(--theme-color-mask);
+    --color-background-soft: var(--theme-color-light);
+    --color-background-mute: var(--theme-color-light);
+
+    /* --- 聊天区域 --- */
+    --chat-background: var(--theme-color-mask);
+    --chat-background-user: var(--theme-color-mask);
+    --chat-background-assistant: var(--theme-color-mask);
+    --chat-user: var(--theme-color-mask);
+
+    /* === 侧边栏 / 导航栏 === */
+    --sidebar: transparent;          /* 侧边栏面板透明，露出 body 背景图 */
+    --sidebar-accent: var(--theme-color-medium-light);
+
+    /* --- 前景色（图标、文字） --- */
+    --foreground: var(--theme-color-black);
+    --muted-foreground: #555;
+    --color-icon: var(--theme-color-black);
+
+    /* --- 悬浮/高亮色（替代旧版 --color-white-*） --- */
+    --accent: var(--theme-color-ultra-light);
+    --accent-foreground: var(--theme-color-black);
+    --color-white: var(--theme-color-medium-light);
+    --color-white-soft: var(--theme-color-medium-light);
+    --color-white-mute: var(--theme-color-medium-light);
+
+    /* --- 列表项 --- */
+    --color-list-item: var(--theme-color-medium-light);
+    --color-list-item-hover: var(--theme-color-medium-light);
+
+    /* --- 代码块 --- */
+    --code-block: var(--theme-color-ultra-light);
+    --inline-code: var(--theme-color-ultra-light);
+
+    /* --- 边框 --- */
+    --border: transparent;
+    --input: transparent;
+    --border-subtle: transparent;
+}
+
+/* === 全屏背景 Loopy 图 ===
+   策略：在 body 上通过 ::after 伪元素放置 Loopy 图（固定定位、全屏），
+   作为所有内容背后的底层画布。然后用半透明粉色渐变覆盖侧边栏和内容区，
+   让 Loopy 图透过粉色层隐约可见 —— 就像 1.0 版本的效果。 */
+
+/* html/body 背景必须透明，否则 ::after(z-index:-1) 会被遮盖 */
+html, body {
+    background: transparent;
+}
+
+/* Loopy 背景图层：固定全屏，位于所有内容之下 */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background-image: var(--bg-img-large);
+    background-size: cover;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+/* 侧边栏面板：半透明粉色渐变叠加在 Loopy 图上 */
+#app-sidebar > div,
+[data-ui~='app.sidebar'] > div {
+    background: linear-gradient(#ffe4e488, #ffe4e488);
+}
+
+/* === 标签选项卡栏：悬浮/选中态统一浅粉色 === */
+[data-ui~='app.tab-bar'] [role="tab"]:hover,
+[data-ui~='app.tab-bar'] button:hover,
+[data-ui~='app.tab-bar'] [data-state="active"],
+[data-ui~='app.tab-bar'] .active {
+    background-color: var(--theme-color-ultra-light);
+}
+
+/* 主要内容区域：半透明底色，透过 Loopy 图 */
+#content-container {
+    background-color: var(--theme-color-mask);
+}
+/* === 2.0 思维链/推理折叠面板 ===
+   替换旧版 .ant-collapse（Ant Design 已在 2.0 中移除） */
+.message-thought-container,
+.message-thought-wrapper,
+[data-ui~='part:message-reasoning'] {
+    background-color: var(--theme-color-mask);
+    border: none;
+}
+
+/* === 全局字体 === */
+* {
+    font-family: "Serif Special", "EB Garamond", "Noto Serif SC", "Noto Serif TC", serif, sans-serif;
+}
+
+/* === 段落样式 === */
+p {
+    font-family: "Serif Special", "EB Garamond", "Noto Serif SC", "Noto Serif TC", serif, sans-serif;
+}
+
+/* === 引用块样式 === */
+.markdown blockquote {
+    border-left: 5px solid var(--theme-color-cold);
+    border-radius: var(--round-corner);
+    background-color: var(--theme-color-ultra-light);
+}
+
+blockquote p {
+    font-family: "Serif Special", "EB Garamond", "Noto Serif SC", "Noto Serif TC", serif, sans-serif;
+    font-style: italic;
+}
+
+/* === Markdown 标题 === */
+.markdown h1, .markdown h1 *,
+.markdown h2, .markdown h2 *,
+.markdown h3, .markdown h3 *,
+.markdown h4, .markdown h4 *,
+.markdown h5, .markdown h5 *,
+.markdown h6, .markdown h6 * {
+    margin: 1em 0 1em 0;
+    font-family: "Sans Special", "Noto Sans SC", "Noto Sans TC", sans-serif;
+    font-weight: bold;
+}
+
+/* === 代码块 === */
+.markdown pre,
+[data-ui~='part:code-block'] pre {
+    border-left: 5px solid var(--theme-color-cold);
+    border-right: 5px solid var(--theme-color-ultra-light);
+    border-top: 1px solid var(--theme-color-ultra-light);
+    border-bottom: 1px solid var(--theme-color-ultra-light);
+    border-radius: var(--round-corner);
+}
+
+/* === 代码块头部（语言标签栏） === */
+.markdown [data-streamdown='code-block-header'],
+.markdown pre [class^="CodeHeader-"] {
+    padding: 10px 18px;
+    font-family: "Inconsolata", monospace;
+    font-weight: bold;
+}
+
+/* === 代码块内容 === */
+.markdown pre *:not(svg):not(img):not(path) {
+    font-family: "Inconsolata", monospace;
+    font-weight: normal;
+    background: var(--theme-color-ultra-light);
+}
+
+/* === 行内代码 === */
+.markdown code:not(pre code),
+.markdown :not(pre) > code {
+    font-family: "Inconsolata", monospace;
+    background: var(--theme-color-ultra-light);
+}
+
+/* === CodeMirror 编辑器（设置页自定义 CSS 等）===
+   与聊天区代码块风格完全统一：
+   底色 = --theme-color-ultra-light (#fff5f5)，左边冷色竖线，圆角 */
+.cm-editor {
+    background: var(--theme-color-ultra-light);
+    border-left: 5px solid var(--theme-color-cold);
+    border-right: 5px solid var(--theme-color-ultra-light);
+    border-top: 1px solid var(--theme-color-ultra-light);
+    border-bottom: 1px solid var(--theme-color-ultra-light);
+    border-radius: var(--round-corner);
+}
+/* 行号栏 — 与代码区同色，去掉分隔线 */
+.cm-editor .cm-gutters {
+    background: var(--theme-color-ultra-light);
+    border-right: none;
+}
+/* 行号栏内每个元素 */
+.cm-editor .cm-gutterElement,
+.cm-editor .cm-foldGutter,
+.cm-editor .cm-lineNumbers .cm-gutterElement,
+.cm-editor .cm-lineNumbers .cm-activeLineGutter,
+.cm-editor .cm-lineNumbers .cm-activeLineGutterElement {
+    background: var(--theme-color-ultra-light);
+    font-family: "Inconsolata", monospace;
+}
+/* 代码行 */
+.cm-editor .cm-line,
+.cm-editor .cm-content,
+.cm-editor .cm-scroller,
+.cm-editor .cm-activeLine {
+    background: var(--theme-color-ultra-light);
+    font-family: "Inconsolata", monospace;
+}
+/* 代码行中的 span */
+.cm-editor .cm-content span,
+.cm-editor .cm-line span {
+    font-family: "Inconsolata", monospace;
+}
+/* 折叠占位符 */
+.cm-editor .cm-foldPlaceholder {
+    background: var(--theme-color-medium-light);
+    border-color: var(--theme-color-cold);
+}
+
+/* === 点击 Q 弹动画特效 ===
+   用 transition 而非 animation，因为 transition 在松开鼠标后
+   仍然会完整走完回弹曲线（两者方向都走弹性插值），不会中途掐断。 */
+@keyframes iconPress {
+    0%   { transform: scale(1); }
+    20%  { transform: scale(0.7); }
+    50%  { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* -- 公用弹性贝塞尔曲线变量 -- */
+:root {
+    --bounce-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ================================
+   1. 左侧主侧边栏 — 菜单项整体
+   ================================ */
+#app-sidebar button,
+#app-sidebar [role="button"],
+#app-sidebar a,
+[data-ui~='app.sidebar'] button,
+[data-ui~='app.sidebar'] [role="button"],
+[data-ui~='app.sidebar'] a {
+    transition: transform 0.6s var(--bounce-ease);
+}
+#app-sidebar button:active,
+#app-sidebar [role="button"]:active,
+#app-sidebar a:active,
+[data-ui~='app.sidebar'] button:active,
+[data-ui~='app.sidebar'] [role="button"]:active,
+[data-ui~='app.sidebar'] a:active {
+    transform: scale(0.82);
+    transition: transform 0.3s var(--bounce-ease);
+}
+
+/* ================================
+   2. 对话/智能体列表面板（左侧第二个侧边栏）
+   ================================ */
+[data-ui~='chat.topic-list'] button,
+[data-ui~='chat.topic-list'] a,
+[data-ui~='chat.topic-list'] [role="button"],
+[data-ui~='chat.topic-list'] [role="listitem"],
+[data-ui~='chat.topic-list'] .conversation-item,
+[data-ui~='chat.topic-list'] .topic-item,
+[data-ui~='part:conversation-navigation'] button,
+[data-ui~='part:conversation-navigation'] a,
+[data-ui~='part:conversation-navigation'] [role="button"],
+[data-ui~='part:conversation-navigation'] [role="listitem"] {
+    transition: transform 0.6s var(--bounce-ease);
+}
+[data-ui~='chat.topic-list'] button:active,
+[data-ui~='chat.topic-list'] a:active,
+[data-ui~='chat.topic-list'] [role="button"]:active,
+[data-ui~='chat.topic-list'] [role="listitem"]:active,
+[data-ui~='chat.topic-list'] .conversation-item:active,
+[data-ui~='chat.topic-list'] .topic-item:active,
+[data-ui~='part:conversation-navigation'] button:active,
+[data-ui~='part:conversation-navigation'] a:active,
+[data-ui~='part:conversation-navigation'] [role="button"]:active,
+[data-ui~='part:conversation-navigation'] [role="listitem"]:active {
+    transform: scale(0.88);
+    transition: transform 0.3s var(--bounce-ease);
+}
+
+/* ================================
+   3. 顶部标签选项卡栏
+   ================================ */
+[data-ui~='app.tab-bar'] [role="tab"],
+[data-ui~='app.tab-bar'] button,
+[data-ui~='app.tab-bar'] [data-state] {
+    transition: transform 0.6s var(--bounce-ease);
+}
+[data-ui~='app.tab-bar'] [role="tab"]:active,
+[data-ui~='app.tab-bar'] button:active {
+    transform: scale(0.88);
+    transition: transform 0.25s var(--bounce-ease);
+}
+
+/* ================================
+   4. 侧边栏图标本身（仅图标，保留原有独立动画但加长）
+   ================================ */
+/*   2.0 中图标 class 可能变化，同时覆盖新旧命名 */
+#app-sidebar [class^="Icon-"],
+#app-sidebar [class*="icon-"],
+#app-sidebar [class*="lucide-"],
+#app-sidebar svg[data-lucide] {
+    transition: all 0.4s var(--bounce-ease);
+    position: relative;
+}
+#app-sidebar [class^="Icon-"]:active,
+#app-sidebar [class*="icon-"]:active,
+#app-sidebar [class*="lucide-"]:active,
+#app-sidebar svg[data-lucide]:active {
+    transform: scale(0.75);
+    transition: transform 0.25s var(--bounce-ease);
+}
+
+/* === 用户消息气泡（如果使用气泡模式） === */
+.message-user .message-content-container {
+    background-color: var(--theme-color-mask);
+}
+
+.message-assistant .message-content-container {
+    background-color: var(--theme-color-mask);
+}
+
+/* === 输入框容器 === */
+.inputbar-container,
+[data-ui~='part:composer-input'] {
+    background-color: var(--theme-color-ultra-light);
+    border: none;
+    border-radius: var(--round-corner);
+    box-shadow: none;
+}
+/* 输入框内部的 textarea/input 也去掉边框 */
+.inputbar-container textarea,
+.inputbar-container input,
+[data-ui~='part:composer-input'] textarea,
+[data-ui~='part:composer-input'] input {
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+/* === 链接颜色 === */
+.markdown a,
+.markdown .link {
+    color: var(--theme-color-cold);
+}
+
+/* === 表格样式 === */
+.markdown table {
+    border-color: var(--theme-color-medium-light);
+}
+
+.markdown th {
+    background-color: var(--theme-color-light);
+}
+
+.markdown tr:hover {
+    background-color: var(--theme-color-ultra-light);
+}
